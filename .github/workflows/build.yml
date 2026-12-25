@@ -1,0 +1,16 @@
+name: build
+on: [push, workflow_dispatch]
+jobs:
+  exe:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+      - run: pip install pyinstaller
+      - run: pyinstaller --onefile --noconsole --name InputOverlay input_overlay.pyw
+      - uses: actions/upload-artifact@v6
+        with:
+          name: InputOverlay
+          path: dist/InputOverlay.exe
